@@ -3,3 +3,4 @@ public class UseCasePalindromeCheckerApp {
          System.out.println("Hello Palindrome");
     }
 }
+
