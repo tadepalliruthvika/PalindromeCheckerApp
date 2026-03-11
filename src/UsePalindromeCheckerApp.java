@@ -1,83 +1,65 @@
+import java.util.Stack;
 import java.util.Deque;
 import java.util.LinkedList;
-import java.util.Stack;
 
-// Strategy interface
-interface PalindromeStrategy {
-    boolean isPalindrome(String str);
-}
+public class UsePalindromeCheckerApp {
 
-// Stack-based implementation
-class StackStrategy implements PalindromeStrategy {
-    @Override
-    public boolean isPalindrome(String str) {
-        if (str == null) return false;
+    // Stack-based palindrome checker
+    public static boolean stackPalindrome(String str) {
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
         Stack<Character> stack = new Stack<>();
-        for (int i = 0; i < normalized.length(); i++) {
-            stack.push(normalized.charAt(i));
-        }
+        for (int i = 0; i < normalized.length(); i++) stack.push(normalized.charAt(i));
         for (int i = 0; i < normalized.length(); i++) {
             if (normalized.charAt(i) != stack.pop()) return false;
         }
         return true;
     }
-}
 
-// Deque-based implementation
-class DequeStrategy implements PalindromeStrategy {
-    @Override
-    public boolean isPalindrome(String str) {
-        if (str == null) return false;
+    // Deque-based palindrome checker
+    public static boolean dequePalindrome(String str) {
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
         Deque<Character> deque = new LinkedList<>();
-        for (int i = 0; i < normalized.length(); i++) {
-            deque.addLast(normalized.charAt(i));
-        }
+        for (int i = 0; i < normalized.length(); i++) deque.addLast(normalized.charAt(i));
         while (deque.size() > 1) {
             if (deque.removeFirst() != deque.removeLast()) return false;
         }
         return true;
     }
-}
 
-// Context class
-class PalindromeCheckerContext {
-    private PalindromeStrategy strategy;
-
-    public PalindromeCheckerContext(PalindromeStrategy strategy) {
-        this.strategy = strategy;
+    // Two-pointer string-based palindrome checker
+    public static boolean twoPointerPalindrome(String str) {
+        String normalized = str.replaceAll("\\s+", "").toLowerCase();
+        int start = 0, end = normalized.length() - 1;
+        while (start < end) {
+            if (normalized.charAt(start) != normalized.charAt(end)) return false;
+            start++;
+            end--;
+        }
+        return true;
     }
 
-    public void setStrategy(PalindromeStrategy strategy) {
-        this.strategy = strategy;
-    }
-
-    public boolean check(String str) {
-        return strategy.isPalindrome(str);
-    }
-}
-
-public class UsePalindromeCheckerApp {
     public static void main(String[] args) {
-        String word = "No lemon no melon";
+        String word = "A man a plan a canal Panama";
 
-        // Choose a strategy dynamically
-        PalindromeCheckerContext checker = new PalindromeCheckerContext(new StackStrategy());
+        // Stack-based
+        long startTime = System.nanoTime();
+        boolean stackResult = stackPalindrome(word);
+        long stackTime = System.nanoTime() - startTime;
 
-        // Check palindrome using Stack strategy
-        if (checker.check(word)) {
-            System.out.println("Using Stack Strategy: \"" + word + "\" is a Palindrome.");
-        } else {
-            System.out.println("Using Stack Strategy: \"" + word + "\" is NOT a Palindrome.");
-        }
+        // Deque-based
+        startTime = System.nanoTime();
+        boolean dequeResult = dequePalindrome(word);
+        long dequeTime = System.nanoTime() - startTime;
 
-        // Switch to Deque strategy at runtime
-        checker.setStrategy(new DequeStrategy());
-        if (checker.check(word)) {
-            System.out.println("Using Deque Strategy: \"" + word + "\" is a Palindrome.");
-        } else {
-            System.out.println("Using Deque Strategy: \"" + word + "\" is NOT a Palindrome.");
-        }
+        // Two-pointer
+        startTime = System.nanoTime();
+        boolean twoPointerResult = twoPointerPalindrome(word);
+        long twoPointerTime = System.nanoTime() - startTime;
+
+        // Print results
+        System.out.println("Palindrome check results for \"" + word + "\":");
+        System.out.println("Stack-based: " + stackResult + " (Time: " + stackTime + " ns)");
+        System.out.println("Deque-based: " + dequeResult + " (Time: " + dequeTime + " ns)");
+        System.out.println("Two-pointer : " + twoPointerResult + " (Time: " + twoPointerTime + " ns)");
     }
 }
