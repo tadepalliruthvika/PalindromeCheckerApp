@@ -1,27 +1,30 @@
 public class UsePalindromeCheckerApp {
 
-    // Recursive function to check palindrome
-    public static boolean isPalindrome(String str, int start, int end) {
-        // Base case: if start >= end, string is a palindrome
-        if (start >= end) {
-            return true;
+    // Function to check palindrome ignoring case and spaces
+    public static boolean isPalindrome(String str) {
+        // Normalize string: remove spaces and convert to lowercase
+        String normalized = str.replaceAll("\\s+", "").toLowerCase();
+
+        // Use two-pointer technique
+        int start = 0;
+        int end = normalized.length() - 1;
+
+        while (start < end) {
+            if (normalized.charAt(start) != normalized.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
         }
 
-        // If characters at start and end don't match
-        if (str.charAt(start) != str.charAt(end)) {
-            return false;
-        }
-
-        // Recurse for remaining substring
-        return isPalindrome(str, start + 1, end - 1);
+        return true;
     }
 
     public static void main(String[] args) {
-        String word = "radar";
+        String word = "A man a plan a canal Panama";
 
-        // Call recursive function
-        if (isPalindrome(word, 0, word.length() - 1)) {
-            System.out.println("The string \"" + word + "\" is a Palindrome.");
+        if (isPalindrome(word)) {
+            System.out.println("The string \"" + word + "\" is a Palindrome (case-insensitive & space-ignored).");
         } else {
             System.out.println("The string \"" + word + "\" is NOT a Palindrome.");
         }
